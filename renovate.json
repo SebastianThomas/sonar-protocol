@@ -6,5 +6,17 @@
     "schedule:monthly"
   ],
   "prHourlyLimit": 0,
-  "osvVulnerabilityAlerts": true
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Our own modules are built locally and not published",
+      "matchPackageNames": ["ch.sthomas.**"],
+      "enabled": false
+    },
+    {
+      "description": "Google's Maven Central mirror, because Central rate limits Renovate",
+      "matchDatasources": ["maven"],
+      "registryUrls": ["https://maven-central.storage-download.googleapis.com/maven2/"]
+    }
+  ]
 }
