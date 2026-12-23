@@ -4,14 +4,14 @@ import ch.sthomas.sonar.protocol.model.Player;
 import ch.sthomas.sonar.protocol.model.event.GameEventListener;
 import ch.sthomas.sonar.protocol.model.event.GameEventMessage;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.Collection;
@@ -47,7 +47,7 @@ public class WebSocketGameEventListener implements GameEventListener {
     public <T> void sendMessage(final WebSocketSession session, final GameEventMessage<T> event) {
         try {
             session.sendMessage(new TextMessage(objectMapper.writeValueAsString(event)));
-        } catch (final JsonProcessingException e) {
+        } catch (final JacksonException e) {
             logger.error("Error while sending event", e);
         } catch (final IOException e) {
             logger.error("Error while sending event to the server", e);

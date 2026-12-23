@@ -10,9 +10,6 @@ import ch.sthomas.sonar.protocol.model.exception.NoSuchEventException;
 import ch.sthomas.sonar.protocol.model.exception.PlayerNotFoundException;
 import ch.sthomas.sonar.protocol.service.GameService;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import jakarta.validation.constraints.NotNull;
 
 import org.slf4j.Logger;
@@ -22,6 +19,8 @@ import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
+
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.Collection;

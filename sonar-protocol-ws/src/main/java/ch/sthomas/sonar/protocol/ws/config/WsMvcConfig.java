@@ -2,12 +2,10 @@ package ch.sthomas.sonar.protocol.ws.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.xml.MappingJackson2XmlHttpMessageConverter;
+import org.springframework.http.converter.HttpMessageConverters;
+import org.springframework.http.converter.xml.JacksonXmlHttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
-import java.util.List;
 
 @Configuration
 public class WsMvcConfig implements WebMvcConfigurer {
@@ -19,10 +17,9 @@ public class WsMvcConfig implements WebMvcConfigurer {
     }
 
     @Override
-    public void configureMessageConverters(final List<HttpMessageConverter<?>> converters) {
-        converters.removeIf(
-                converter ->
-                        MappingJackson2XmlHttpMessageConverter.class.isAssignableFrom(
-                                converter.getClass()));
+    public void configureMessageConverters(final HttpMessageConverters.ServerBuilder builder) {
+        builder.configureMessageConvertersList(
+                converters ->
+                        converters.removeIf(JacksonXmlHttpMessageConverter.class::isInstance));
     }
 }

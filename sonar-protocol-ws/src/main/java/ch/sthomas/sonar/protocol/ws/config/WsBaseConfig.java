@@ -1,14 +1,11 @@
 package ch.sthomas.sonar.protocol.ws.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestTemplate;
-import org.zalando.problem.jackson.ProblemModule;
-import org.zalando.problem.violations.ConstraintViolationProblemModule;
+
+import tools.jackson.databind.DeserializationFeature;
 
 @Configuration
 @ComponentScan(basePackages = "ch.sthomas.sonar.protocol")
@@ -18,15 +15,9 @@ public class WsBaseConfig {
         StaticSpringDocConfig.setDefaultConfig();
     }
 
+    /** Jackson 3 ignores unknown JSON fields by default; keep rejecting them. */
     @Bean
-    RestTemplate restTemplate(final RestTemplateBuilder restTemplateBuilder) {
-        return restTemplateBuilder.build();
-    }
-
-    @Bean
-    ObjectMapper objectMapper() {
-        return new ObjectMapper()
-                .registerModule(new ProblemModule())
-                .registerModule(new ConstraintViolationProblemModule());
+    JsonMapperBuilderCustomizer rejectUnknownProperties() {
+        return builder -> builder.enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
     }
 }
